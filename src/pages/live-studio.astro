@@ -1,0 +1,88 @@
+---
+import Base from "../layouts/Base.astro";
+import Ph from "../components/Ph.astro";
+import Embed from "../components/Embed.astro";
+import { highlevel, prices, price } from "../config/site";
+---
+<Base title="Live Studio event photography and activations" accent="live" current="live" description="A high-end portrait studio at your event: live editing, instant delivery and on-site prints for brand activations, tournaments, trade shows and weddings in Reno and beyond.">
+  <section class="sec hero">
+    <div>
+      <div class="eyebrow">Live Studio · Events and activations</div>
+      <h1>A portrait studio at your event. <em>Photos in their hands in seconds.</em></h1>
+      <p class="lede">An award-winning photographer, real studio lighting, live editing and instant delivery. For brand activations, tournaments, trade shows and weddings.</p>
+      <div class="btns"><a class="btn" href="#book">Check your date</a><a class="btn ghost" href="#packages">See packages</a></div>
+    </div>
+    <Ph cls="tall" video label="Hero: 20s clip of guests posing, then the edited photo landing on their phone" />
+  </section>
+
+  <section class="sec">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>Step into the studio</b><span>Pro lighting and a photographer who directs every pose.</span></div>
+      <div class="step"><b>Edited live</b><span>Retouched and branded while we shoot.</span></div>
+      <div class="step"><b>Delivered instantly</b><span>By text or QR code, ready to post.</span></div>
+      <div class="step"><b>Printed on the spot</b><span>Optional prints guests take home.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Built for your event</h2>
+    <div class="usecases">
+      <div class="usecase"><Ph cls="wide c" label="Branded backdrop at a product launch" /><div class="eyebrow">Brands and trade shows</div><b>Draw a crowd and capture leads</b><ul><li>Branded overlays and backdrops</li><li>Email and opt-in capture</li><li>Share and reach reporting after the event</li></ul></div>
+      <div class="usecase"><Ph cls="wide" label="Athletes and fans at a tournament" /><div class="eyebrow">Sports and tournaments</div><b>A sponsor experience that pays for itself</b><ul><li>Athlete, team and fan portraits</li><li>Sponsor logo on every image</li><li>Sponsor-ready recap numbers</li></ul></div>
+      <div class="usecase"><Ph cls="wide a" label="Wedding guests in evening wear" /><div class="eyebrow">Weddings and private events</div><b>An elevated guest experience</b><ul><li>Flattering, magazine-quality portraits</li><li>Custom design to match your event</li><li>Prints and a full guest gallery</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <h2>Packages</h2>
+    <div class="offers">
+      <div class="offer"><h3>Essential</h3><div class="price">{price(prices.liveEssential)} <small>starting</small></div><ul><li>Up to 3 hours</li><li>Studio lighting and backdrop</li><li>Live editing and instant digital delivery</li><li>Branded overlay</li></ul></div>
+      <div class="offer feat"><span class="tag">Most booked</span><h3>Signature</h3><div class="price">{price(prices.liveSignature)} <small>starting</small></div><ul><li>Up to 5 hours</li><li>Custom branded set</li><li>On-site printing</li><li>Email capture and online gallery</li><li>Post-event recap report</li></ul></div>
+      <div class="offer"><h3>Flagship</h3><div class="price">{price(prices.liveFlagship)} <small>and up</small></div><ul><li>Full-day or multi-day</li><li>Custom set design and second shooter</li><li>Unlimited prints</li><li>Recap film and analytics</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Not a photo booth</h2>
+    <div class="compare" role="table" aria-label="Photo booth compared with Live Studio">
+      <div class="crow chead" role="row"><span role="columnheader"></span><span role="columnheader">Typical photo booth</span><span role="columnheader">Live Studio</span></div>
+      <div class="crow" role="row"><span role="rowheader">Who takes the photo</span><span role="cell">A kiosk or an attendant</span><span role="cell">An award-winning portrait photographer</span></div>
+      <div class="crow" role="row"><span role="rowheader">Lighting</span><span role="cell">Flat, one-size-fits-all</span><span role="cell">Real studio portrait lighting</span></div>
+      <div class="crow" role="row"><span role="rowheader">Editing</span><span role="cell">Filters</span><span role="cell">Professional retouching, live</span></div>
+      <div class="crow" role="row"><span role="rowheader">What guests get</span><span role="cell">A fun snapshot</span><span role="cell">A portrait they'd use as a profile photo</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>By the numbers</h2>
+    <div class="stats">
+      <div><b>___</b><span>guests photographed</span></div>
+      <div><b>___</b><span>events delivered</span></div>
+      <div><b>___ sec</b><span>average delivery time</span></div>
+      <div><b>___</b><span>social shares per event</span></div>
+    </div>
+    <div class="logos" style="margin-top:28px"><Ph label="Brand logo" /><Ph label="Trade show" /><Ph label="Tournament" /><Ph label="Venue" /><Ph label="Planner" /><Ph label="Award" /></div>
+    <div class="quotes">
+      <div class="quote"><p>"[Testimonial from a brand event lead.]"</p><div class="who"><Ph />[Name], [Brand]</div></div>
+      <div class="quote"><p>"[Testimonial from a tournament director.]"</p><div class="who"><Ph cls="c" />[Name], [Event]</div></div>
+      <div class="quote"><p>"[Testimonial from a wedding planner.]"</p><div class="who"><Ph cls="a" />[Name], [Company]</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div><b>How much space do you need?</b><span>About ___ by ___ feet, plus access to power.</span></div>
+      <div><b>How fast do guests get photos?</b><span>Usually within ___ seconds of the shot.</span></div>
+      <div><b>Can it be fully branded?</b><span>Backdrop, overlays, text messages and prints can all carry your brand.</span></div>
+      <div><b>Do you travel?</b><span>Yes. Travel is quoted per event.</span></div>
+    </div>
+  </section>
+
+  <section class="sec cta" id="book">
+    <h2>Check <em>your date.</em></h2>
+    <p>Events book by date. Tell me when and where, and I'll confirm availability within one business day.</p>
+    <Embed url={highlevel.liveStudio} label="Live Studio date check" />
+  </section>
+</Base>

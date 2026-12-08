@@ -1,0 +1,16 @@
+---
+import Ph from "./Ph.astro";
+interface Props { eyebrow: string; link: string; img?: string; }
+const { eyebrow, link, img } = Astro.props;
+---
+<section class="sec liveband">
+  <div class="livebandin">
+    <Ph cls="wide" src={img} label="Live Studio in action: guests posing, photo appearing on a phone" />
+    <div>
+      <div class="eyebrow" style="color:var(--a-live)">{eyebrow}</div>
+      <h2 style="margin-bottom:10px"><slot name="head" /></h2>
+      <p class="lede" style="margin:0 0 18px"><slot /></p>
+      <a class="btn" style="background:var(--a-live)" href="/live-studio/">{link}</a>
+    </div>
+  </div>
+</section>

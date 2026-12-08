@@ -1,0 +1,13 @@
+---
+// HighLevel form or calendar. Set the URL in src/config/site.ts.
+interface Props { url: string; label: string; height?: number; }
+const { url, label, height = 720 } = Astro.props;
+---
+{url ? (
+  <div class="embed" style="padding:0;border:0;background:none">
+    <iframe src={url} title={label} style={`min-height:${height}px`} scrolling="no" loading="lazy"></iframe>
+    <script is:inline src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+  </div>
+) : (
+  <div class="embed"><b>{label}</b><span>HighLevel embed goes here. Add its URL in src/config/site.ts.</span></div>
+)}

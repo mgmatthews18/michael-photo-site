@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import Ph from "../components/Ph.astro";
+import LiveBand from "../components/LiveBand.astro";
+import { getCollection } from "astro:content";
+import { site } from "../config/site";
+const stories = (await getCollection("stories")).filter((s) => s.data.featured).sort((a, b) => a.data.number - b.data.number).slice(0, 5);
+const tone = ["c", "", "a", "c", ""];
+---
+<Base accent="home">
+  <section class="homehero">
+    <Ph cls="homeimg" label="Full-width hero: your single strongest portrait, or a silent 10–20s reel" />
+    <div class="homecopy">
+      <div class="eyebrow">Award-winning photographer and filmmaker · {site.city}</div>
+      <h1>Portraits and films <em>about people.</em></h1>
+      <div class="btns" style="margin-top:22px"><a class="btn" href="/contact/">Start a project</a><a class="btn ghost" href="/portraits-of-reno/">See the work</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="split" style="align-items:end;margin-bottom:22px">
+      <div><div class="eyebrow">Ongoing series</div><h2 style="margin:0">Portraits of Reno</h2></div>
+      <p class="lede" style="margin:0">An ongoing series about the people who make Reno what it is: athletes, founders, families, coaches and neighbors.</p>
+    </div>
+    <div class="series">
+      {stories.map((s, i) => (
+        <figure><a class="figlink" href={`/portraits-of-reno/${s.id}/`}>
+          <Ph cls={`tall ${tone[i % 5]}`} src={s.data.hero} label={s.data.type} alt={`Portrait of ${s.data.name}`} />
+          <figcaption><b>{s.data.name}</b>{s.data.caption}</figcaption>
+        </a></figure>
+      ))}
+    </div>
+    <p style="margin:18px 0 0"><a class="textlink" href="/portraits-of-reno/">See the full series →</a></p>
+  </section>
+
+  <section class="sec proof">
+    <div class="proofrow">
+      <Ph label="Award" /><Ph label="Award" /><Ph label="Client logo" /><Ph label="Client logo" /><Ph label="Team logo" /><Ph label="Press" />
+    </div>
+    <p class="bigquote">"[Your strongest client testimonial, one sentence.]"</p>
+    <p class="note" style="text-align:center;margin:0">[Client name], [Title or relationship]</p>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Work with me</div>
+    <h2>What are you looking for?</h2>
+    <div class="doors">
+      <a class="doorcard" href="/portraits/" style="--accent:var(--a-portraits)"><Ph cls="tall a" label="Family portrait" /><b>Personal portraits</b><span>Families, kids and individuals.</span><i>Explore sessions →</i></a>
+      <a class="doorcard" href="/sports/" style="--accent:var(--a-sports)"><Ph cls="tall c" label="Athlete portrait" /><b>Athletes and sports</b><span>Portraits, media days and game coverage.</span><i>See sports work →</i></a>
+      <a class="doorcard" href="/brands/" style="--accent:var(--a-brands)"><Ph cls="tall" label="Founder film still" /><b>Founders and brands</b><span>Founder films, documentaries and activations.</span><i>View case studies →</i></a>
+    </div>
+  </section>
+
+  <LiveBand eyebrow="Live Studio" link="Explore Live Studio">
+    <Fragment slot="head">Hosting an event? <em>Bring the studio with you.</em></Fragment>
+    A high-end portrait studio at your launch, tournament or wedding. Edited as we shoot, delivered to guests in seconds, printed on the spot.
+  </LiveBand>
+
+  <section class="sec split">
+    <Ph cls="tall" style="max-width:360px" label="Portrait of you, ideally behind the camera" />
+    <div>
+      <div class="eyebrow">About</div>
+      <h2 style="margin-bottom:14px">Hi, I'm {site.firstName}.</h2>
+      <p class="lede" style="margin-top:0">I've spent my career photographing people, from athletes on media day to founders telling their story for the first time. Whoever's in front of my camera, the goal is the same: make an image that feels true to them.</p>
+      <a class="textlink" href="/about/">More about me →</a>
+    </div>
+  </section>
+
+  <section class="sec cta">
+    <h2>Let's make <em>something.</em></h2>
+    <p>Tell me what you have in mind and I'll reply within one business day.</p>
+    <div class="btns"><a class="btn" href="/contact/">Start a project</a></div>
+  </section>
+</Base>

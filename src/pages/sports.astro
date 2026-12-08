@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import Ph from "../components/Ph.astro";
+import Embed from "../components/Embed.astro";
+import LiveBand from "../components/LiveBand.astro";
+import { site, highlevel, prices, price } from "../config/site";
+---
+<Base title="Athlete portraits and sports media days" accent="sports" current="sports" description={`Athlete portraits, recruiting and NIL photos, team media days and game coverage in ${site.region} and on the road.`}>
+  <section class="sec hero">
+    <div>
+      <div class="eyebrow">Athletes and sports</div>
+      <h1>Portraits and coverage for athletes, <em>teams and the brands behind them.</em></h1>
+      <p class="lede">Recruiting and NIL portraits, media days, and game coverage, delivered fast and ready to post.</p>
+      <div class="btns"><a class="btn" href="#book-athlete">Book an athlete session</a><a class="btn ghost" href="#book-team">Request a team quote</a></div>
+    </div>
+    <Ph cls="tall" video label="Hero: 20s reel, dramatic athlete portrait under studio light" />
+  </section>
+
+  <section class="sec">
+    <h2>Recent work</h2>
+    <div class="gallery">
+      <Ph cls="tall c" label="Athlete portrait, hard light" /><Ph cls="tall" label="Media day setup" /><Ph cls="tall a" label="Basketball player, low angle" /><Ph cls="tall c" label="Runner, motion blur" />
+      <Ph cls="wide span2" label="Game action, crowd behind" /><Ph cls="wide span2 a" label="Team roster wall" />
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Services</h2>
+    <div class="offers">
+      <div class="offer"><span class="tag">For individuals</span><h3>Athlete portrait session</h3><div class="price">{price(prices.athleteSession)} <small>starting</small></div><ul><li>Recruiting, NIL and personal brand</li><li>Studio or on-location lighting</li><li>15 edited images, vertical and horizontal crops</li></ul></div>
+      <div class="offer feat"><span class="tag">For teams</span><h3>Media day package</h3><div class="price">{price(prices.mediaDay)} <small>per day</small></div><ul><li>Full lighting setup on site</li><li>Roster portraits and hero shots</li><li>Social cutdowns and graphics-ready files</li><li>Fast delivery</li></ul></div>
+      <div class="offer"><span class="tag">For events</span><h3>Game and event coverage</h3><div class="price">{price(prices.gameCoverage)} <small>hourly or day rate</small></div><ul><li>Action, sideline and crowd</li><li>Same-day selects for social</li><li>Photo, video or both</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>Discovery call</b><span>Goals, roster size, deadlines.</span></div>
+      <div class="step"><b>Shot list and schedule</b><span>Planned to keep athletes moving.</span></div>
+      <div class="step"><b>Shoot day</b><span>Efficient setup, large rosters handled.</span></div>
+      <div class="step"><b>Fast delivery</b><span>Formatted for every platform.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Trusted by</h2>
+    <div class="logos"><Ph label="Team logo" /><Ph label="League logo" /><Ph label="University" /><Ph label="Sponsor" /><Ph label="Award" /><Ph label="Award" /></div>
+    <div class="quotes">
+      <div class="quote"><p>"[Testimonial from an athletic director or marketing lead.]"</p><div class="who"><Ph />[Name], [Title]</div></div>
+      <div class="quote"><p>"[Testimonial from an athlete or parent.]"</p><div class="who"><Ph cls="c" />[Athlete name], [Sport]</div></div>
+      <div class="quote"><p>"[Testimonial from a team.]"</p><div class="who"><Ph cls="a" />[Name], [Team]</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div><b>How many athletes can you shoot in a day?</b><span>Typically ___ with a full media day setup.</span></div>
+      <div><b>Do you travel?</b><span>Yes. Travel is quoted per project.</span></div>
+      <div><b>Do you deliver social-ready files?</b><span>Every image comes in vertical and horizontal crops.</span></div>
+      <div><b>Who owns usage rights?</b><span>Usage is defined up front in every quote.</span></div>
+    </div>
+  </section>
+
+  <LiveBand eyebrow="Sponsor activations" link="See sponsor activations">
+    <Fragment slot="head">Turn your tournament into <em>a sponsor experience.</em></Fragment>
+    Athlete and fan portraits, branded and delivered instantly. A sponsor covers the cost and gets the exposure.
+  </LiveBand>
+
+  <section class="sec cta">
+    <h2>Ready for <em>game day?</em></h2>
+    <p>Tell me about your athlete, team or event and I'll reply within one business day.</p>
+    <div id="book-athlete"><Embed url={highlevel.athlete} label="Athlete session booking" /></div>
+    <div id="book-team"><Embed url={highlevel.team} label="Team and media day quote request" /></div>
+  </section>
+</Base>

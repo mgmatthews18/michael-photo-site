@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import Embed from "../components/Embed.astro";
+import { site, highlevel } from "../config/site";
+---
+<Base title="Contact" accent="home" current="contact" description={`Start a project with ${site.name}, photographer and filmmaker in ${site.region}.`}>
+  <section class="sec contactgrid">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h1>Let's make <em>something.</em></h1>
+      <p class="lede">Tell me what you have in mind and I'll reply within one business day.</p>
+      <div class="contactopts">
+        <a href="/portraits/#book">Personal portraits <span>Book a session →</span></a>
+        <a href="/sports/#book-team">Athletes and teams <span>Request a quote →</span></a>
+        <a href="/brands/#book">Founders and brands <span>Book a call →</span></a>
+        <a href="/live-studio/#book">Live Studio <span>Check your date →</span></a>
+      </div>
+      <p class="note" style="margin-top:20px">Or email <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <Embed url={highlevel.contact} label="Start a project form" />
+  </section>
+</Base>

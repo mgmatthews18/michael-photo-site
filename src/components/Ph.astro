@@ -1,0 +1,9 @@
+---
+// Image slot. Pass `src` (a file in /public/images/) to show a real photo.
+// Without `src` it shows a labeled placeholder describing the shot to use.
+interface Props { label?: string; src?: string; alt?: string; cls?: string; style?: string; video?: boolean; }
+const { label = "", src, alt, cls = "", style, video = false } = Astro.props;
+---
+{src
+  ? <div class={`ph has-img ${cls}`} style={style}><img src={src} alt={alt ?? label} loading="lazy" decoding="async" /></div>
+  : <div class={`ph ${cls} ${video ? "video" : ""}`} style={style}>{label}</div>}

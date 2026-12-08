@@ -1,0 +1,61 @@
+---
+import "../styles/global.css";
+import { site, nav } from "../config/site";
+interface Props { title?: string; description?: string; accent?: string; current?: string; }
+const { title, description = site.description, accent = "home", current = "" } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: site.name,
+    description: site.description,
+    url: site.url,
+    email: site.email,
+    areaServed: site.region,
+    address: { "@type": "PostalAddress", addressLocality: "Reno", addressRegion: "NV", addressCountry: "US" },
+  })} />
+</head>
+<body data-p={accent}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <a class="logo" href="/">{site.name}</a>
+    <button class="navtoggle" type="button" aria-expanded="false" aria-controls="navlist" id="navtoggle">Menu</button>
+    <ul id="navlist">
+      {nav.map((n) => (
+        <li class={n.key === current ? "on" : ""}><a href={n.href} aria-current={n.key === current ? "page" : undefined}>{n.label}</a></li>
+      ))}
+    </ul>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <a class="logo" style="font-size:18px" href="/">{site.name}</a>
+    <span>{site.region} · Available to travel</span>
+    <span>
+      <a href={site.social.instagram}>Instagram</a> · <a href={site.social.youtube}>YouTube</a> · <a href={site.social.linkedin}>LinkedIn</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
+    </span>
+  </footer>
+  <script>
+    const t = document.getElementById("navtoggle");
+    const n = document.getElementById("nav");
+    t?.addEventListener("click", () => {
+      const open = n!.classList.toggle("open");
+      t.setAttribute("aria-expanded", String(open));
+    });
+  </script>
+</body>
+</html>

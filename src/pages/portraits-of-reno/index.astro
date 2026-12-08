@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import Ph from "../../components/Ph.astro";
+import Embed from "../../components/Embed.astro";
+import { getCollection } from "astro:content";
+import { highlevel } from "../../config/site";
+const stories = (await getCollection("stories")).sort((a, b) => b.data.number - a.data.number);
+const tone = ["", "a", "c"];
+---
+<Base title="Portraits of Reno" accent="story" current="series" description="An ongoing portrait series about the people who make Reno what it is.">
+  <section class="sec">
+    <div class="eyebrow">Ongoing series</div>
+    <h1>Portraits of <em>Reno.</em></h1>
+    <p class="lede">An ongoing series about the people who make Reno what it is: athletes, founders, families, coaches and neighbors.</p>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="serieslist">
+      {stories.map((s, i) => (
+        <a href={`/portraits-of-reno/${s.id}/`}>
+          <Ph cls={`tall ${tone[i % 3]}`} src={s.data.hero} label={s.data.type} alt={`Portrait of ${s.data.name}`} />
+          <span class="no">No. {String(s.data.number).padStart(2, "0")}</span>
+          <b>{s.data.name}</b>
+          <span>{s.data.caption}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="sec cta" id="nominate">
+    <h2>Know someone who should be <em>in the series?</em></h2>
+    <p>A coach, a business owner, a neighbor with a story. Tell me about them.</p>
+    <Embed url={highlevel.nominate} label="Nominate someone" height={560} />
+  </section>
+</Base>

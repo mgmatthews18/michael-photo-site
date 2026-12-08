@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import Ph from "../components/Ph.astro";
+import Embed from "../components/Embed.astro";
+import LiveBand from "../components/LiveBand.astro";
+import { site, highlevel, prices, price } from "../config/site";
+---
+<Base title="Personal portraits in Reno" accent="portraits" current="portraits" description={`Family, kids and individual portrait sessions in ${site.region}. Relaxed, guided sessions from an award-winning portrait photographer.`}>
+  <section class="sec hero">
+    <div>
+      <div class="eyebrow">Personal portraits · {site.city}</div>
+      <h1>Photos your family will <em>keep forever.</em></h1>
+      <p class="lede">Relaxed, guided portrait sessions for families, kids and individuals, from an award-winning portrait photographer and filmmaker.</p>
+      <div class="btns"><a class="btn" href="#book">Book your session</a><a class="btn ghost" href="#sessions">See pricing</a></div>
+    </div>
+    <Ph cls="tall" label="Hero: mom laughing with two kids, natural light, candid moment" />
+  </section>
+
+  <section class="sec">
+    <h2>Recent sessions</h2>
+    <div class="gallery">
+      <Ph cls="tall a" label="Family on a porch" /><Ph cls="tall" label="Toddler close-up" /><Ph cls="tall c" label="Teen portrait" /><Ph cls="tall a" label="Dad + daughter" />
+      <Ph cls="wide span2" label="Family walking, golden hour" /><Ph cls="wide span2 c" label="Siblings, candid laughter" />
+    </div>
+  </section>
+
+  <section class="sec" id="sessions">
+    <h2>Sessions</h2>
+    <div class="offers">
+      <div class="offer"><h3>Mini session</h3><div class="price">{price(prices.portraitMini)} <small>starting</small></div><ul><li>30 minutes, one location</li><li>10 edited images</li><li>Online gallery in 2 weeks</li></ul></div>
+      <div class="offer feat"><span class="tag">Most booked</span><h3>Signature session</h3><div class="price">{price(prices.portraitSignature)} <small>starting</small></div><ul><li>90 minutes, up to two locations</li><li>30 edited images</li><li>Outfit and location planning call</li><li>Online gallery in 2 weeks</li></ul></div>
+      <div class="offer"><h3>Prints and albums</h3><div class="price">{price(prices.portraitPrints)} <small>add-on</small></div><ul><li>Fine-art prints</li><li>Heirloom albums</li><li>Framed wall art</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>Pick a date</b><span>Choose a time that works for your family.</span></div>
+      <div class="step"><b>Plan together</b><span>A short call about outfits and location.</span></div>
+      <div class="step"><b>Enjoy the session</b><span>Relaxed and guided. No stiff poses.</span></div>
+      <div class="step"><b>Get your gallery</b><span>Edited images within two weeks.</span></div>
+    </div>
+  </section>
+
+  <section class="sec split">
+    <div class="callout"><p>"Never been photographed? Most of my clients say that."</p><span>I'll guide you through every moment, including the kids who won't sit still.</span></div>
+    <div><div class="eyebrow">Free guide</div><h2 style="margin-bottom:12px">What to wear</h2><p class="lede" style="margin-top:0">Colors, layers and what works on camera. Sent as soon as you book.</p></div>
+  </section>
+
+  <section class="sec">
+    <h2>What parents say</h2>
+    <div class="quotes">
+      <div class="quote"><p>"[Testimonial from a parent.]"</p><div class="who"><Ph cls="a" />[Parent name], [Neighborhood]</div></div>
+      <div class="quote"><p>"[Testimonial from a parent.]"</p><div class="who"><Ph />[Parent name]</div></div>
+      <div class="quote"><p>"[Testimonial from a parent.]"</p><div class="who"><Ph cls="c" />[Parent name]</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div><b>What if my kids won't cooperate?</b><span>That's normal. I work with their energy, and the best photos often come from it.</span></div>
+      <div><b>Where do we shoot?</b><span>Your home, a park, or a spot around Reno that means something to you.</span></div>
+      <div><b>What should we wear?</b><span>You'll get my what-to-wear guide when you book.</span></div>
+      <div><b>When do we get our photos?</b><span>Your online gallery arrives within two weeks.</span></div>
+    </div>
+  </section>
+
+  <LiveBand eyebrow="Weddings and private events" link="See Live Studio for events">
+    <Fragment slot="head">Give your guests <em>a portrait they'll keep.</em></Fragment>
+    Live Studio brings real portrait lighting to your wedding or celebration, with instant delivery and on-site prints.
+  </LiveBand>
+
+  <section class="sec cta" id="book">
+    <h2>Book your <em>session</em></h2>
+    <p>Pick a date and I'll take it from there.</p>
+    <Embed url={highlevel.portraits} label="Portrait session booking" />
+  </section>
+</Base>

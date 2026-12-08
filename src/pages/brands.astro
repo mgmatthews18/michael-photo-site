@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Ph from "../components/Ph.astro";
+import Embed from "../components/Embed.astro";
+import LiveBand from "../components/LiveBand.astro";
+import { highlevel, prices, price } from "../config/site";
+const cases = [
+  { img: "Still from founder film", client: "[Client name] · Founder film", title: "[Project headline]", challenge: "[One sentence on what they needed]", made: "[e.g. 3-minute film, 40 portraits, 12 social cutdowns]", result: "[Result: views, press, funding or client quote]", video: true, tone: "" },
+  { img: "Still from brand documentary", client: "[Client name] · Brand documentary", title: "[Project headline]", challenge: "[One sentence]", made: "[Deliverables]", result: "[Result]", video: true, tone: "c" },
+  { img: "Brand activation photo", client: "[Client name] · Activation", title: "[Project headline]", challenge: "[One sentence]", made: "[Deliverables]", result: "[Result]", video: false, tone: "a" },
+];
+---
+<Base title="Founder films and brand documentaries" accent="brands" current="brands" description="Founder films, brand documentaries and activations from an award-winning filmmaker and photographer.">
+  <section class="sec hero">
+    <div>
+      <div class="eyebrow">Founders and brands</div>
+      <h1>Founder films and brand stories that <em>make people care.</em></h1>
+      <p class="lede">Award-winning documentary filmmaking and portraiture for founders, marketing teams and agencies.</p>
+      <div class="btns"><a class="btn" href="#book">Book a discovery call</a><a class="btn ghost" href="#cases">View case studies</a></div>
+    </div>
+    <Ph cls="wide" video label="Hero: 60s reel from founder films and brand docs" />
+  </section>
+
+  <section class="sec" id="cases">
+    <h2>Case studies</h2>
+    {cases.map((c) => (
+      <div class="case">
+        <Ph cls={`wide ${c.tone}`} video={c.video} label={c.img} />
+        <div>
+          <div class="client">{c.client}</div>
+          <h3>{c.title}</h3>
+          <dl><dt>Challenge</dt><dd>{c.challenge}</dd><dt>Made</dt><dd>{c.made}</dd></dl>
+          <div class="result">{c.result}</div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="sec">
+    <h2>Services</h2>
+    <div class="offers">
+      <div class="offer feat"><span class="tag">Signature offer</span><h3>Founder Story</h3><div class="price">{price(prices.founderStory)} <small>starting</small></div><ul><li>2–3 minute founder film</li><li>Portrait set for press and web</li><li>Social cutdowns</li></ul></div>
+      <div class="offer"><h3>Brand documentary</h3><div class="price">Custom <small>scope</small></div><ul><li>Concept through final cut</li><li>Interviews, verité and b-roll</li><li>Festival and campaign versions</li></ul></div>
+      <div class="offer"><h3>Activations and events</h3><div class="price">{price(prices.activationDay)} <small>day rate</small></div><ul><li>Photo and video coverage</li><li>Same-day social selects</li><li>Recap film</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Process</h2>
+    <div class="steps five">
+      <div class="step"><b>Discovery</b><span>Goals, audience, budget.</span></div>
+      <div class="step"><b>Creative brief</b><span>Story, look and deliverables.</span></div>
+      <div class="step"><b>Pre-production</b><span>Schedule, locations, crew.</span></div>
+      <div class="step"><b>Production</b><span>Shoot days.</span></div>
+      <div class="step"><b>Edit and deliver</b><span>Revisions, final files.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Clients and recognition</h2>
+    <div class="logos"><Ph label="Client logo" /><Ph label="Client logo" /><Ph label="Client logo" /><Ph label="Agency" /><Ph label="Festival laurel" /><Ph label="Award" /></div>
+    <div class="quotes">
+      <div class="quote"><p>"[Testimonial from a founder.]"</p><div class="who"><Ph />[Founder name], [Company]</div></div>
+      <div class="quote"><p>"[Testimonial from a marketing lead.]"</p><div class="who"><Ph cls="a" />[Name], [Title]</div></div>
+      <div class="quote"><p>"[Testimonial from an agency.]"</p><div class="who"><Ph cls="c" />[Name], [Agency]</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div><b>What's a typical budget?</b><span>Founder Story projects start at {price(prices.founderStory)}. Documentaries are scoped per project.</span></div>
+      <div><b>How long does a project take?</b><span>Most films take ___ weeks from kickoff to delivery.</span></div>
+      <div><b>How many revisions are included?</b><span>Two rounds of edits are included.</span></div>
+      <div><b>Do you work with agencies?</b><span>Yes, as director, DP or full production.</span></div>
+    </div>
+  </section>
+
+  <LiveBand eyebrow="Brand activations" link="See brand activations">
+    <Fragment slot="head">Launches, trade shows <em>and pop-ups.</em></Fragment>
+    Branded portraits guests share on the spot, with email capture and reach reporting after the event.
+  </LiveBand>
+
+  <section class="sec cta" id="book">
+    <h2>Let's tell <em>your story.</em></h2>
+    <p>A 20-minute call to talk through your goals, timeline and budget.</p>
+    <Embed url={highlevel.brands} label="Discovery call calendar" />
+  </section>
+</Base>

@@ -233,3 +233,62 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .nav ul li{border-top:1px solid var(--line);padding:10px 0}
   .nav.open ul{display:flex}
 }
+
+/* V2: Archivo headlines with tight tracking, Roboto Mono uppercase labels, near-black ground */
+body{
+  --bg:#0c0c0c; --paper:#111110; --ink:#d6d1ce; --muted:#8c8783; --line:#262524;
+  --ph1:#1b1a19; --ph2:#222120; --ph3:#2a2927; --phText:#75706b; --deep:#070707;
+  --a-portraits:#d6a27c; --a-sports:#9db3e8; --a-brands:#9cc9b8; --a-live:#c8a8e6;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono:"Roboto Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--body)}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+h1 em,h2 em{font-style:normal;color:var(--muted)}
+.logo{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:20px}
+.nav ul{font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;font-size:11.5px}
+.nav li.on{font-weight:500}
+.eyebrow,.lbl,.tag,.meta,.no,.ann,.note,.client,.chead span,.nextprev span,.facts b,.stats span,.series figcaption,.doorcard i,.textlink,.formmsg,.who{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-style:normal}
+.eyebrow{letter-spacing:.42em;color:var(--muted)!important;font-weight:400}
+.series figcaption b,.doorcard b,.nextprev b{font-family:var(--display);text-transform:none;letter-spacing:-.01em;font-weight:500}
+.series figcaption b{font-size:14px;margin-bottom:2px}
+.lede{font-family:var(--mono);font-size:13.5px;line-height:1.85;color:var(--muted);letter-spacing:.01em}
+.btn{font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;font-size:11.5px;font-weight:400;border-radius:0;padding:14px 22px;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.offer .price,.stats b,.facts span,.callout p,.quote p,.bigquote,.pull,.sign,.case .result,.dropcap::first-letter{font-family:var(--display);font-weight:500;letter-spacing:-.015em}
+.quote p{font-size:19px;line-height:1.35}
+.bigquote,.pull{font-weight:400}
+.pull{color:var(--ink)}
+.offer h3,.case h3,.principles b,.usecase b,.step b,.faq b,.awards b,.page h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em}
+.step::before{font-family:var(--mono);font-size:12px;letter-spacing:.2em;content:"0" counter(s);color:var(--muted)}
+.step{border-top:1px solid var(--line)}
+.offer,.doorcard,.compare,.callout,.ph,.embed,.case .ph{border-radius:2px}
+.offer.feat{border-width:1px;border-color:var(--ink)}
+.story p{font-size:17px;line-height:1.8}
+.cta{background:var(--deep);color:var(--ink)}
+.cta h2,.cta p,.cta h2 em{color:var(--ink)}
+.cta h2 em{color:var(--muted)}
+.cta .btn{background:var(--ink);color:var(--bg)}
+.cta .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.dateform label{color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:10.5px}
+.dateform input,.dateform select{border-color:var(--line);color:var(--ink);border-radius:0}
+.homehero{position:relative}
+.homeimg{min-height:560px;aspect-ratio:auto;background:var(--ph1)}
+.homecopy{position:absolute;left:0;right:0;top:0;padding-top:96px}
+.homecopy h1{max-width:13ch}
+.homecopy .eyebrow{max-width:none}
+@media (max-width:760px){.homeimg{min-height:520px}.homecopy{padding-top:40px}}
+
+.nav{background:var(--bg);border-bottom-color:var(--line)}
+body::before{background:var(--bg)}
+.nav ul a:hover{color:var(--ink)}
+.foot{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.foot .logo{font-size:16px!important}
+.foot a{text-decoration:none}
+.navtoggle{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:11px;border-radius:0}
+.homeimg{border-bottom:0}
+.homeimg{align-items:flex-end}

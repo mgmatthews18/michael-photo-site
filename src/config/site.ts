@@ -3,19 +3,19 @@
 // ---------------------------------------------------------------
 
 export const site = {
-  name: "Michael [Last name]",
+  name: "Michael Matthews",
   firstName: "Michael",
   city: "Reno",
   region: "Reno, Nevada",
   tagline: "Portraits and films about people.",
   description:
     "Award-winning photographer and filmmaker in Reno, Nevada. Portraits, sports, founder films, brand documentaries and Live Studio event activations.",
-  email: "hello@yourdomain.com",
-  url: "https://yourdomain.com",
+  email: "michael@wearemagicians.com",
+  url: "https://michael-photo-site.pages.dev",
   social: {
-    instagram: "https://instagram.com/yourhandle",
-    youtube: "https://youtube.com/@yourhandle",
-    linkedin: "https://linkedin.com/in/yourhandle",
+    instagram: "https://instagram.com/creatingmichael",
+    youtube: "https://youtube.com/@creatingmichael",
+    linkedin: "https://linkedin.com/in/creatingmichael",
   },
 };
 

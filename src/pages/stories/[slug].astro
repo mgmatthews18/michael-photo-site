@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import Ph from "../../components/Ph.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const stories = (await getCollection("stories")).sort((a, b) => a.data.number - b.data.number);
+  return stories.map((s, i) => ({
+    params: { slug: s.id },
+    props: { story: s, prev: stories[i - 1] ?? stories[stories.length - 1], next: stories[i + 1] ?? stories[0] },
+  }));
+}
+const { story, prev, next } = Astro.props;
+const d = story.data;
+const { Content } = await render(story);
+const tone = ["a", "c", "", "", "a"];
+---
+<Base title={`${d.name} · Stories`} accent="story" current="stories" description={`${d.name}, ${d.headline} ${d.caption}`}>
+  <section class="sec" style="padding-bottom:24px">
+    <a class="textlink" href="/stories/">← All stories</a>
+    <div class="storyhead">
+      <div class="eyebrow">Stories · {d.type}</div>
+      <h1>{d.name}, <em>{d.headline}</em></h1>
+      <p class="lede">{d.caption}</p>
+      <p class="meta">{d.location} · Photographed {d.date}</p>
+    </div>
+  </section>
+
+  <Ph cls="storyhero" src={d.hero} label={`Hero portrait of ${d.name}`} />
+
+  <section class="sec">
+    <div class="story"><Content /></div>
+    <blockquote class="pull">"{d.pullQuote}"</blockquote>
+  </section>
+
+  {d.gallery.length > 0 && (
+    <section class="sec" style="padding-top:0">
+      <div class="storygrid">
+        {d.gallery.map((g, i) => <Ph cls={g.wide ? "wide span2" : `tall ${tone[i % 5]}`} src={g.src} label={g.label} />)}
+      </div>
+    </section>
+  )}
+
+  {d.questions.length > 0 && (
+    <section class="sec">
+      <h2>Three questions</h2>
+      <div class="faq">{d.questions.map((q) => <div><b>{q.q}</b><span>{q.a}</span></div>)}</div>
+    </section>
+  )}
+
+  <section class="sec split">
+    <div><div class="eyebrow">Want work like this?</div><h2 style="margin-bottom:12px">Let's make <em>something.</em></h2><p class="lede" style="margin-top:0">Portraits for families and individuals, plus sports, founder films and Live Studio for teams and brands.</p></div>
+    <div class="btns"><a class="btn" href="/contact/">Book now</a><a class="btn ghost" href="/portraits/">See portrait sessions</a></div>
+  </section>
+
+  <section class="sec">
+    <div class="nextprev">
+      <a href={`/stories/${prev.id}/`}><span>← Previous</span><b>{prev.data.name}</b><i>{prev.data.caption}</i></a>
+      <a href={`/stories/${next.id}/`} style="text-align:right"><span>Next →</span><b>{next.data.name}</b><i>{next.data.caption}</i></a>
+    </div>
+    {d.example && <p class="ann">Example story. Replace it with a real shoot and write-up, with the subject's permission.</p>}
+  </section>
+</Base>

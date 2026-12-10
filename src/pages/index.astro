@@ -18,24 +18,24 @@ const tone = ["c", "", "a", "c", ""];
     <div class="homecopy">
       <div class="eyebrow">Award-winning photographer and filmmaker · {site.city}</div>
       <h1>Portraits and films <em>about people.</em></h1>
-      <div class="btns" style="margin-top:22px"><a class="btn" href="/contact/">Start a project</a><a class="btn ghost" href="/portraits-of-reno/">See the work</a></div>
+      <div class="btns" style="margin-top:22px"><a class="btn" href="/contact/">Start a project</a><a class="btn ghost" href="/stories/">See the work</a></div>
     </div>
   </section>
 
   <section class="sec">
     <div class="split" style="align-items:end;margin-bottom:22px">
-      <div><div class="eyebrow">Ongoing series</div><h2 style="margin:0">Portraits of Reno</h2></div>
-      <p class="lede" style="margin:0">An ongoing series about the people who make Reno what it is: athletes, founders, families, coaches and neighbors.</p>
+      <div><div class="eyebrow">Journal</div><h2 style="margin:0">Stories</h2></div>
+      <p class="lede" style="margin:0">Recent shoots and the thinking behind them. Families, athletes, founders and the people of Reno.</p>
     </div>
     <div class="series">
       {stories.map((s, i) => (
-        <figure><a class="figlink" href={`/portraits-of-reno/${s.id}/`}>
+        <figure><a class="figlink" href={`/stories/${s.id}/`}>
           <Ph cls={`tall ${tone[i % 5]}`} src={s.data.hero} label={s.data.type} alt={`Portrait of ${s.data.name}`} />
           <figcaption><b>{s.data.name}</b>{s.data.caption}</figcaption>
         </a></figure>
       ))}
     </div>
-    <p style="margin:18px 0 0"><a class="textlink" href="/portraits-of-reno/">See the full series →</a></p>
+    <p style="margin:18px 0 0"><a class="textlink" href="/stories/">See all stories →</a></p>
   </section>
 
   <section class="sec proof">

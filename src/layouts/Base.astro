@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { site, nav } from "../config/site";
+import { site, nav, services, cta } from "../config/site";
 interface Props { title?: string; description?: string; accent?: string; current?: string; }
 const { title, description = site.description, accent = "home", current = "" } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
@@ -37,9 +37,18 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
     <a class="logo" href="/"><img src="/images/logo-signature.png" alt={site.name} width="209" height="96" /></a>
     <button class="navtoggle" type="button" aria-expanded="false" aria-controls="navlist" id="navtoggle">Menu</button>
     <ul id="navlist">
+      <li class={`has-sub ${services.some((x) => x.key === current) ? "on" : ""}`}>
+        <button class="subtoggle" type="button" aria-expanded="false" aria-controls="servicesmenu">Services <span aria-hidden="true">▾</span></button>
+        <ul class="sub" id="servicesmenu">
+          {services.map((x) => (
+            <li class={x.key === current ? "on" : ""}><a href={x.href} aria-current={x.key === current ? "page" : undefined}><b>{x.label}</b><span>{x.note}</span></a></li>
+          ))}
+        </ul>
+      </li>
       {nav.map((n) => (
         <li class={n.key === current ? "on" : ""}><a href={n.href} aria-current={n.key === current ? "page" : undefined}>{n.label}</a></li>
       ))}
+      <li class="navcta"><a class="btn" href={cta.href}>{cta.label}</a></li>
     </ul>
   </header>
   <main id="main"><slot /></main>
@@ -56,6 +65,18 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
     t?.addEventListener("click", () => {
       const open = n!.classList.toggle("open");
       t.setAttribute("aria-expanded", String(open));
+    });
+    const sb = document.querySelector<HTMLButtonElement>(".subtoggle");
+    const li = sb?.parentElement;
+    sb?.addEventListener("click", () => {
+      const open = li!.classList.toggle("subopen");
+      sb.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (li && !li.contains(e.target as Node)) { li.classList.remove("subopen"); sb?.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && li?.classList.contains("subopen")) { li.classList.remove("subopen"); sb?.setAttribute("aria-expanded", "false"); sb?.focus(); }
     });
   </script>
 </body>

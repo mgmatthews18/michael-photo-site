@@ -31,7 +31,7 @@ export const highlevel = {
   team: "",           // team / media day quote form
   brands: "",         // discovery call calendar
   liveStudio: "",     // Live Studio "check your date" form
-  nominate: "",       // Portraits of Reno nomination form
+  nominate: "",       // Portraits of Reno nomination form (for later)
 };
 
 // Prices. Leave "" to show "$___" until you decide.
@@ -52,12 +52,17 @@ export const prices = {
 
 export const price = (v: string) => (v ? `$${v}` : "$___");
 
-export const nav = [
-  { href: "/portraits/", label: "Portraits", key: "portraits" },
-  { href: "/sports/", label: "Sports", key: "sports" },
-  { href: "/brands/", label: "Brands", key: "brands" },
-  { href: "/live-studio/", label: "Live Studio", key: "live" },
-  { href: "/portraits-of-reno/", label: "Portraits of Reno", key: "series" },
-  { href: "/about/", label: "About", key: "about" },
-  { href: "/contact/", label: "Contact", key: "contact" },
+export const services = [
+  { href: "/portraits/", label: "Portraits", note: "Families, kids, individuals", key: "portraits" },
+  { href: "/sports/", label: "Sports and teams", note: "Athletes, media days, leagues", key: "sports" },
+  { href: "/brands/", label: "Founders and brands", note: "Founder films, brand stories", key: "brands" },
+  { href: "/live-studio/", label: "Live Studio", note: "Event portraits, instant prints", key: "live" },
 ];
+
+// Top-level menu. "Services" opens the list above. Add future items (classes, courses, shop) here.
+export const nav = [
+  { href: "/stories/", label: "Stories", key: "stories" },
+  { href: "/about/", label: "About", key: "about" },
+];
+
+export const cta = { href: "/contact/", label: "Book now" };

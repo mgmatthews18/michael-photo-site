@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import Ph from "../../components/Ph.astro";
+import { getCollection } from "astro:content";
+const stories = (await getCollection("stories")).sort((a, b) => b.data.number - a.data.number);
+const tone = ["", "a", "c"];
+---
+<Base title="Stories" accent="story" current="stories" description="Recent work and the thinking behind it, from Reno photographer and filmmaker Michael Matthews.">
+  <section class="sec">
+    <div class="eyebrow">Journal</div>
+    <h1>Stories <em>and recent work.</em></h1>
+    <p class="lede">Recent shoots and the thinking behind them: who we photographed, what we were going for, and how it came together.</p>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="serieslist">
+      {stories.map((s, i) => (
+        <a href={`/stories/${s.id}/`}>
+          <Ph cls={`tall ${tone[i % 3]}`} src={s.data.hero} label={s.data.type} alt={`Portrait of ${s.data.name}`} />
+          <span class="no">{s.data.type} · {s.data.date}</span>
+          <b>{s.data.name}</b>
+          <span>{s.data.caption}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="sec cta">
+    <h2>Want a story <em>like these?</em></h2>
+    <p>Portraits, sports, founder films and live events. Tell me what you have in mind.</p>
+    <div class="btns"><a class="btn" href="/contact/">Book now</a></div>
+  </section>
+</Base>

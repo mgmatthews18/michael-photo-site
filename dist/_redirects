@@ -1,0 +1,3 @@
+/portraits-of-reno /stories/ 301
+/portraits-of-reno/ /stories/ 301
+/portraits-of-reno/* /stories/:splat 301

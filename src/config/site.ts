@@ -36,8 +36,8 @@ export const highlevel = {
 
 // Prices. Leave "" to show "$___" until you decide.
 export const prices = {
-  portraitMini: "175",
-  portraitSignature: "500",
+  portraitMini: "225",
+  portraitSignature: "700",
   portraitIndividual: "250",
   portraitPrints: "150",
   athleteSession: "",

@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Ph from "../components/Ph.astro";
 import Embed from "../components/Embed.astro";
 import LiveBand from "../components/LiveBand.astro";
-import { site, highlevel, prices, price } from "../config/site";
+import { site, highlevel, prices, price, sampleGalleries } from "../config/site";
 ---
 <Base title="Personal portraits in Reno" accent="portraits" current="portraits" description={`Family, kids and individual portrait sessions in ${site.region}. Relaxed, guided sessions from an award-winning portrait photographer.`}>
   <section class="sec hero">
@@ -54,6 +54,14 @@ import { site, highlevel, prices, price } from "../config/site";
       <div class="offer"><h3>Individual portraits and headshots</h3><div class="price">{price(prices.portraitIndividual)} <small>starting</small></div><ul><li>45 minutes, studio or on location</li><li>Up to two looks</li><li>5 edited images</li><li>Online gallery within 48 hours</li></ul></div>
       <div class="offer"><h3>Prints and albums</h3><div class="price">{price(prices.portraitPrints)} <small>and up</small></div><ul><li>Fine-art prints</li><li>Heirloom albums</li><li>Framed wall art</li></ul></div>
     </div>
+    <div class="samples">
+      <div><div class="eyebrow">See what you get</div><p>Browse a real client gallery, exactly as it's delivered: the full set of edits, favorites and the print store.</p></div>
+      <div class="samplelinks">
+        {sampleGalleries.map((g) => (
+          <a href={g.url} target="_blank" rel="noopener"><b>{g.label}</b><span>{g.note} · View gallery ↗</span></a>
+        ))}
+      </div>
+    </div>
   </section>
 
   <section class="sec">
@@ -86,7 +94,7 @@ import { site, highlevel, prices, price } from "../config/site";
       <div><b>What if my kids won't cooperate?</b><span>That's normal. I work with their energy, and the best photos often come from it.</span></div>
       <div><b>Where do we shoot?</b><span>My studio in downtown Reno, your home, a park, or a spot around Reno that means something to you.</span></div>
       <div><b>What should we wear?</b><span>You'll get my what-to-wear guide when you book.</span></div>
-      <div><b>When do we get our photos?</b><span>Your online gallery arrives within 48 hours.</span></div>
+      <div><b>When do we get our photos?</b><span>Your online gallery arrives within 48 hours. <a class="textlink" href={sampleGalleries[0].url} target="_blank" rel="noopener">See a sample gallery ↗</a></span></div>
     </div>
   </section>
 

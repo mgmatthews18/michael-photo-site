@@ -66,3 +66,8 @@ export const nav = [
 ];
 
 export const cta = { href: "/contact/", label: "Book now" };
+
+// Sample client galleries shown on the Portraits page. Add the stylized one when its link works.
+export const sampleGalleries = [
+  { label: "Family session", note: "Natural and candid", url: "https://wonderpix.pixieset.com/tiffandbrandon/" },
+];

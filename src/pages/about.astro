@@ -33,76 +33,7 @@ import { site } from "../config/site";
     </div>
   </section>
 
----
-import Base from "../layouts/Base.astro";
-import Ph from "../components/Ph.astro";
-import { site } from "../config/site";
----
-<Base title="About" accent="about" current="about" description={`About ${site.firstName}, an award-winning photographer and filmmaker based in ${site.region}.`}>
-  <section class="sec hero">
-    <Ph cls="tall" src="/images/about-michael.jpg" alt="Black-and-white portrait of Michael Matthews" />
-    <div>
-      <div class="eyebrow">About</div>
-      <h1>I photograph <em>people.</em></h1>
-      <p class="lede">I'm {site.firstName}, an award-winning photographer and filmmaker based in {site.city}. Athletes, founders, families, brands: whoever's in front of my camera, the goal is the same. Make an image that feels true to them.</p>
-      <div class="btns"><a class="btn" href="/contact/">Start a project</a></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="story">
-      <div class="eyebrow">My story</div>
-      <p class="dropcap">[How it started: the first camera, the first portrait that mattered, or the moment you realized people were your subject. Two or three sentences.]</p>
-      <p>[The path: the sports sidelines, the media days, the founders who trusted you with their story, the films that won awards. Name one or two moments a reader will remember.]</p>
-      <p>[Why it matters to you now: what you see when you look at someone through the lens, and what you want them to feel when they see the photo.]</p>
-      <p class="sign">— {site.firstName}</p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <h2>How I work</h2>
-    <div class="principles">
-      <div><b>People first, camera second</b><span>Most people don't love being photographed. I spend the first minutes making it feel easy, and that's where the real portraits come from.</span></div>
-      <div><b>A filmmaker's eye</b><span>Years of documentary work taught me to look for the story in a face, not just the pose.</span></div>
-      <div><b>Built for the real world</b><span>Media days, live events, tight deadlines. I've learned to deliver beautiful work fast, without cutting corners.</span></div>
-    </div>
-  </section>
-
-  {/* Behind the camera — hidden until behind-the-scenes photos are ready:
-  <h2>Behind the camera</h2> with 4 tall photos (on set with an athlete, directing a founder interview, Live Studio at an event, laughing with a family on a shoot) */}
-
-  <section class="sec split" style="align-items:start">
-    <div>
-      <h2>Awards and recognition</h2>
-      <ul class="awards">
-        <li><b>[Award name]</b><span>[Project] · [Year]</span></li>
-        <li><b>[Festival selection]</b><span>[Film title] · [Year]</span></li>
-        <li><b>[Award name]</b><span>[Category] · [Year]</span></li>
-        <li><b>[Press feature]</b><span>[Publication] · [Year]</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Selected clients</h2>
-      <div class="logos" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0"><Ph label="Brand" /><Ph label="Team" /><Ph label="League" /><Ph label="Brand" /><Ph label="Agency" /><Ph label="University" /></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="facts">
-      <div><b>Based in</b><span>{site.region}, available to travel</span></div>
-      <div><b>Shoots</b><span>Photo and video</span></div>
-      <div><b>Working since</b><span>[Year]</span></div>
-      <div><b>Off the clock</b><span>[One human detail: family, a sport, coffee, a dog]</span></div>
-    </div>
-  </section>
-
-  <section class="sec cta">
-    <h2>Let's work <em>together.</em></h2>
-    <p>Pick what fits, or just say hello.</p>
-    <div class="btns"><a class="btn" href="/portraits/">Portraits</a><a class="btn ghost" href="/sports/">Sports</a><a class="btn ghost" href="/brands/">Brands</a><a class="btn ghost" href="/live-studio/">Live Studio</a></div>
-  </section>
-</Base>
-
+  {/* Behind the camera: hidden until behind-the-scenes photos are ready (on set with an athlete, directing a founder interview, Live Studio at an event, laughing with a family on a shoot). */}
 
   <section class="sec split" style="align-items:start">
     <div>

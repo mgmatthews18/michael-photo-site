@@ -326,3 +326,8 @@ body::before{background:var(--bg)}
 .homecopy .eyebrow,.homecopy h1{text-shadow:0 1px 18px rgba(0,0,0,.45)}
 .homecopy .btn.ghost{background:rgba(12,12,12,.35)}
 @media (max-width:760px){.homecopy .eyebrow,.homecopy h1{text-shadow:none}.homecopy .btn.ghost{background:transparent}}
+
+/* Portraits galleries */
+.ph.pano{aspect-ratio:8/5}
+.gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.gallery.three{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -371,3 +371,5 @@ body::before{background:var(--bg)}
   .navcta .btn{display:block;text-align:center;padding:13px}
   .nav ul{align-items:stretch}
 }
+.nav ul.sub{align-items:stretch}
+.nav .sub li{width:100%}

@@ -38,6 +38,7 @@ export const highlevel = {
 export const prices = {
   portraitMini: "",
   portraitSignature: "",
+  portraitIndividual: "",
   portraitPrints: "",
   athleteSession: "",
   mediaDay: "",

@@ -69,6 +69,6 @@ export const cta = { href: "/contact/", label: "Book now" };
 
 // Sample client galleries shown on the Portraits page.
 export const sampleGalleries = [
-  { label: "Family session", note: "Natural and candid", url: "https://wonderpix.pixieset.com/tiffandbrandon/" },
-  { label: "Family session", note: "Stylized", url: "https://wonderpix.pixieset.com/brandiandammo-1/" },
+  { label: "Family session", note: "Natural and candid", url: "https://wonderpix.pixieset.com/tiffandbrandon/", cover: "/images/sample-tiffandbrandon.jpg", alt: "A family walking a ranch road hand in hand with their dog" },
+  { label: "Family session", note: "Stylized", url: "https://wonderpix.pixieset.com/brandiandammo-1/", cover: "/images/sample-brandiandammo.jpg", alt: "A boy smiling between rows of dry corn stalks" },
 ];

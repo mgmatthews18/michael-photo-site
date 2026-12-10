@@ -31,6 +31,21 @@ import { site, highlevel, prices, price, sampleGalleries } from "../config/site"
   </section>
 
   <section class="sec">
+    <div class="split" style="align-items:end;margin-bottom:22px">
+      <div><div class="eyebrow">See what you get</div><h2 style="margin:0">Sample galleries</h2></div>
+      <p class="lede" style="margin:0">Browse real client galleries exactly as they're delivered: the full set of edits, favorites and the print store.</p>
+    </div>
+    <div class="samplecards">
+      {sampleGalleries.map((g) => (
+        <a href={g.url} target="_blank" rel="noopener">
+          <img src={g.cover} alt={g.alt} width="1200" height="900" loading="lazy" decoding="async" />
+          <div><b>{g.label}</b><span>{g.note} · View gallery ↗</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
     <div class="eyebrow">Individuals</div>
     <h2>Portraits and headshots</h2>
     <div class="gallery three">
@@ -53,14 +68,6 @@ import { site, highlevel, prices, price, sampleGalleries } from "../config/site"
       <div class="offer feat"><span class="tag">Most booked</span><h3>Signature session</h3><div class="price">{price(prices.portraitSignature)} <small>starting</small></div><ul><li>90 minutes, up to two locations</li><li>30 edited images</li><li>Outfit and location planning call</li><li>Online gallery within 48 hours</li></ul></div>
       <div class="offer"><h3>Individual portraits and headshots</h3><div class="price">{price(prices.portraitIndividual)} <small>starting</small></div><ul><li>45 minutes, studio or on location</li><li>Up to two looks</li><li>5 edited images</li><li>Online gallery within 48 hours</li></ul></div>
       <div class="offer"><h3>Prints and albums</h3><div class="price">{price(prices.portraitPrints)} <small>and up</small></div><ul><li>Fine-art prints</li><li>Heirloom albums</li><li>Framed wall art</li></ul></div>
-    </div>
-    <div class="samples">
-      <div><div class="eyebrow">See what you get</div><p>Browse a real client gallery, exactly as it's delivered: the full set of edits, favorites and the print store.</p></div>
-      <div class="samplelinks">
-        {sampleGalleries.map((g) => (
-          <a href={g.url} target="_blank" rel="noopener"><b>{g.label}</b><span>{g.note} · View gallery ↗</span></a>
-        ))}
-      </div>
     </div>
   </section>
 

@@ -9,7 +9,12 @@ const tone = ["c", "", "a", "c", ""];
 ---
 <Base accent="home">
   <section class="homehero">
-    <Ph cls="homeimg" label="Full-width hero: your single strongest portrait, or a silent 10–20s reel" />
+    <div class="ph has-img homeimg">
+      <picture>
+        <source media="(max-width:760px)" srcset="/images/home-hero-mobile.jpg" width="1600" height="2000" />
+        <img src="/images/home-hero.jpg" alt="A boy laughing on a rope swing at a ranch outside Reno while his mother watches" width="2576" height="1449" fetchpriority="high" decoding="async" />
+      </picture>
+    </div>
     <div class="homecopy">
       <div class="eyebrow">Award-winning photographer and filmmaker · {site.city}</div>
       <h1>Portraits and films <em>about people.</em></h1>

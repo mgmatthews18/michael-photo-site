@@ -313,3 +313,9 @@ body::before{background:var(--bg)}
   .homeimg.has-img::after{background:linear-gradient(0deg,rgba(12,12,12,.9) 0%,rgba(12,12,12,0) 35%)}
   .homecopy{position:static;padding-top:28px}
 }
+@media (min-width:761px){
+  .homeimg.has-img{min-height:min(76vh,760px)}
+  .homeimg.has-img::after{background:
+    linear-gradient(90deg,rgba(12,12,12,.88) 0%,rgba(12,12,12,.7) 32%,rgba(12,12,12,.25) 55%,rgba(12,12,12,0) 68%),
+    linear-gradient(0deg,rgba(12,12,12,.6) 0%,rgba(12,12,12,0) 28%)}
+}

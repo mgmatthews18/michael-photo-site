@@ -34,7 +34,7 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
 <body data-p={accent}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav" id="nav">
-    <a class="logo" href="/">{site.name}</a>
+    <a class="logo" href="/"><img src="/images/logo-signature.png" alt={site.name} width="209" height="96" /></a>
     <button class="navtoggle" type="button" aria-expanded="false" aria-controls="navlist" id="navtoggle">Menu</button>
     <ul id="navlist">
       {nav.map((n) => (
@@ -44,7 +44,7 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
   </header>
   <main id="main"><slot /></main>
   <footer class="foot">
-    <a class="logo" style="font-size:18px" href="/">{site.name}</a>
+    <a class="logo" href="/"><img src="/images/logo-signature.png" alt={site.name} width="209" height="96" /></a>
     <span>{site.region} · Available to travel</span>
     <span>
       <a href={site.social.instagram}>Instagram</a> · <a href={site.social.youtube}>YouTube</a> · <a href={site.social.linkedin}>LinkedIn</a> · <a href={`mailto:${site.email}`}>{site.email}</a>

@@ -66,6 +66,14 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
       const open = n!.classList.toggle("open");
       t.setAttribute("aria-expanded", String(open));
     });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll<HTMLDivElement>(".has-video").forEach((box) => {
+      const v = box.querySelector("video")!; const b = box.querySelector<HTMLButtonElement>(".vidtoggle")!;
+      const sync = () => { const p = v.paused; b.textContent = p ? "Play" : "Pause"; b.setAttribute("aria-label", p ? "Play video" : "Pause video"); };
+      if (reduce) { v.removeAttribute("autoplay"); v.pause(); }
+      b.addEventListener("click", () => { v.paused ? v.play() : v.pause(); });
+      v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
+    });
     const sb = document.querySelector<HTMLButtonElement>(".subtoggle");
     const li = sb?.parentElement;
     sb?.addEventListener("click", () => {

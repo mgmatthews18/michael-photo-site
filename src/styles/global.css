@@ -424,3 +424,4 @@ body::before{background:var(--bg)}
 }
 @media (min-width:761px){.livebandin.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.livebandin.flip>:first-child{order:2}}
 .homeimg .vidtoggle{z-index:2}
+@media (max-width:760px){.homeimg.has-video{aspect-ratio:16/9}}

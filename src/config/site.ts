@@ -72,3 +72,22 @@ export const sampleGalleries = [
   { label: "Family session", note: "Natural and candid", url: "https://wonderpix.pixieset.com/tiffandbrandon/", cover: "/images/sample-tiffandbrandon.jpg", alt: "A family walking a ranch road hand in hand with their dog" },
   { label: "Family session", note: "Stylized", url: "https://wonderpix.pixieset.com/brandiandammo-1/", cover: "/images/sample-brandiandammo.jpg", alt: "A boy smiling between rows of dry corn stalks" },
 ];
+
+// Client logos on the homepage (all brands, venues, leagues and clubs).
+export const clientLogos = [
+  { name: "Nike", src: "/images/logos/nike.png", w: 278, h: 145 },
+  { name: "Four Seasons", src: "/images/logos/four-seasons.png", w: 288, h: 131 },
+  { name: "Hilton", src: "/images/logos/hilton.png", w: 321, h: 119 },
+  { name: "Marriott International", src: "/images/logos/marriott.png", w: 293, h: 93 },
+  { name: "Puma", src: "/images/logos/puma.png", w: 276, h: 137 },
+  { name: "ECNL", src: "/images/logos/ecnl.png", w: 372, h: 109 },
+  { name: "Pure Fiji", src: "/images/logos/pure-fiji.png", w: 294, h: 73 },
+  { name: "Oakworks", src: "/images/logos/oakworks.png", w: 413, h: 76 },
+  { name: "Eminence Organic Skin Care", src: "/images/logos/eminence.png", w: 129, h: 145 },
+  { name: "The Basement, Reno", src: "/images/logos/the-basement.png", w: 290, h: 106 },
+  { name: "Blues SC", src: "/images/logos/blues.png", w: 138, h: 193 },
+  { name: "Blues Cup 2026", src: "/images/logos/blues-cup.png", w: 189, h: 201 },
+  { name: "Niky's Sports", src: "/images/logos/nikys-sports.png", w: 297, h: 143 },
+  { name: "Wellness Month", src: "/images/logos/wellness-month.png", w: 240, h: 153 },
+  { name: "Live Love Spa", src: "/images/logos/live-love-spa.png", w: 379, h: 63 },
+];

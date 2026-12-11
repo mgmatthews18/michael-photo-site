@@ -1,10 +1,10 @@
 ---
 import Ph from "./Ph.astro";
-interface Props { eyebrow: string; link: string; img?: string; }
-const { eyebrow, link, img } = Astro.props;
+interface Props { eyebrow: string; link: string; img?: string; flip?: boolean; }
+const { eyebrow, link, img, flip = false } = Astro.props;
 ---
 <section class="sec liveband">
-  <div class="livebandin">
+  <div class={`livebandin ${flip ? "flip" : ""}`}>
     <Ph cls="wide" src={img} label="Live Studio in action: guests posing, photo appearing on a phone" />
     <div>
       <div class="eyebrow" style="color:var(--a-live)">{eyebrow}</div>

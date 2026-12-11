@@ -422,3 +422,4 @@ body::before{background:var(--bg)}
   .tickertrack{animation:none}
   .tickertrack ul[aria-hidden]{display:none}
 }
+@media (min-width:761px){.livebandin.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.livebandin.flip>:first-child{order:2}}

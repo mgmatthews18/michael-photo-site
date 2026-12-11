@@ -407,3 +407,18 @@ body::before{background:var(--bg)}
 .logowall.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .logowall.five img{max-height:48px;max-width:78%}
 @media (max-width:900px){.logowall.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Client logo ticker */
+.ticker{overflow:hidden;margin:0 calc(-1 * var(--gut)) 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tickertrack{display:flex;width:max-content;animation:ticker 55s linear infinite}
+.ticker:hover .tickertrack{animation-play-state:paused}
+.tickertrack ul{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.tickertrack li{flex:none;display:flex;align-items:center;justify-content:center;height:90px;padding:0 44px}
+.tickertrack img{max-height:46px;max-width:170px;width:auto;height:auto;opacity:.85}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:760px){.tickertrack{animation-duration:40s}.tickertrack li{padding:0 28px;height:72px}.tickertrack img{max-height:36px;max-width:130px}}
+@media (prefers-reduced-motion:reduce){
+  .ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .tickertrack{animation:none}
+  .tickertrack ul[aria-hidden]{display:none}
+}
